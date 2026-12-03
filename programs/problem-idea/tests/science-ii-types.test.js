@@ -21,12 +21,12 @@ function browser(){
   };
 }
 
-test("all 6,160 II questions are reachable through the 86 confirmed type filters",()=>{
+test("all 6,240 II questions are reachable through the 86 confirmed type filters",()=>{
   const b=browser(),expected={"물리학Ⅱ":24,"화학Ⅱ":20,"생명과학Ⅱ":17,"지구과학Ⅱ":25};
   let total=0;
   for(const [subject,count] of Object.entries(expected)){
     assert.equal(catalog[subject].length,count);
-    const rows=data.filter(r=>r.s===subject);assert.equal(rows.length,1540);
+    const rows=data.filter(r=>r.s===subject);assert.equal(rows.length,1560);
     assert.ok(rows.every(r=>catalog[subject].includes(r.t)));
     b.query("",subject);
     const options=b.run('buildTypeOptions();el.typeFilter.options.map(option=>option.value)');
@@ -37,7 +37,7 @@ test("all 6,160 II questions are reachable through the 86 confirmed type filters
       assert.ok(results.length>0);total+=results.length;
     }
   }
-  assert.equal(total,6160);
+  assert.equal(total,6240);
 });
 
 test("II keyword searches, legacy topics, and Roman-numeral question IDs resolve against the real index",()=>{
